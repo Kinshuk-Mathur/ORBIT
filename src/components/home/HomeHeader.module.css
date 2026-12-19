@@ -1,0 +1,60 @@
+.header {
+  align-self: start;
+  padding: calc(env(safe-area-inset-top) + 23px) clamp(18px, 5.13vw, 20px) 16px;
+  color: var(--navigation-text);
+}
+
+.logo {
+  width: 33.5px;
+  height: auto;
+}
+
+.controls {
+  gap: 16px;
+}
+
+.controls svg {
+  width: 18px;
+  height: 18px;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  aspect-ratio: 1;
+  background: var(--avatar-background);
+  border: 1px solid var(--avatar-border);
+  border-radius: 50%;
+  color: #f8f5ef;
+}
+
+@media (min-width: 40rem) {
+  .header {
+    padding-top: calc(env(safe-area-inset-top) + 29px);
+    padding-inline: clamp(24px, 3.333vw, 48px);
+  }
+
+  .logo {
+    width: 44px;
+  }
+
+  .controls {
+    gap: 30px;
+  }
+
+  .controls svg {
+    width: 19.68px;
+    height: 19.68px;
+  }
+
+  .avatar {
+    width: 35px;
+  }
+}
+
+@media (max-height: 38rem) {
+  .header {
+    padding-block: calc(env(safe-area-inset-top) + 12px) 8px;
+  }
+}

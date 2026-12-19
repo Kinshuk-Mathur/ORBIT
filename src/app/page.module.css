@@ -1,0 +1,148 @@
+.home {
+  --gutter: clamp(14px, 4.62vw, 18px);
+  --safe-inset: max(env(safe-area-inset-left), env(safe-area-inset-right));
+  --composer-width: 780px;
+  --control-size: 0.8125rem;
+  --control-line: 1.125rem;
+  --frames-width: 65.52px;
+  --title-gap: 8px;
+  --panel-gap: 32px;
+  --action-gap: 24px;
+  --landscape-space: 21.68;
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: minmax(min-content, 1fr) auto 1fr;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+  /* Equal tracks center the workspace in the area above the foreground. */
+  padding-bottom: max(80px, var(--landscape-space) * 1vh, env(safe-area-inset-bottom));
+  padding-bottom: max(80px, var(--landscape-space) * 1dvh, env(safe-area-inset-bottom));
+  padding-inline: var(--safe-inset);
+  font-size: var(--control-size);
+  line-height: var(--control-line);
+  letter-spacing: -0.01em;
+}
+
+.horizon {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("../assets/red-horizon-1440.webp") no-repeat 90% bottom;
+  /* The mobile design crops 90% across a 990px-wide image at 844px tall. */
+  background-size: max(100%, 117.3vh) auto;
+  background-size: max(100%, 117.3dvh) auto;
+}
+
+@media (min-resolution: 1.5dppx), (width > 1440px), (height > 1227px) {
+  .horizon {
+    background-image: url("../assets/red-horizon-2880.webp");
+  }
+}
+
+.workspace {
+  justify-self: center;
+  width: min(var(--composer-width), 100% - 2 * var(--gutter));
+}
+
+.frames {
+  width: var(--frames-width);
+  height: auto;
+  margin: 0 auto var(--title-gap);
+}
+
+.heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: clamp(6px, 2.05vw, 8px);
+  width: fit-content;
+  margin: 0 auto var(--panel-gap);
+  font-size: min(9.6vw, 2.25rem);
+  line-height: calc(47 / 36);
+  font-weight: 300;
+  letter-spacing: -0.014em;
+  white-space: nowrap;
+}
+
+/* Keep the Figma text boxes proportional as the heading scales. */
+.heading > span:first-child {
+  min-width: calc(192em / 36);
+}
+
+.emphasis {
+  min-width: calc(108em / 44);
+  font-family: var(--font-instrument-serif), serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: min(11.73vw, 2.75rem);
+  line-height: calc(53 / 44);
+  letter-spacing: -0.008em;
+}
+
+@media (min-width: 40rem) {
+  .home {
+    --gutter: clamp(24px, 5vw, 48px);
+    --control-size: 0.9375rem;
+    --control-line: 1.25rem;
+    --frames-width: 84px;
+    --title-gap: 7px;
+    --panel-gap: 37px;
+    --action-gap: 31px;
+    --landscape-space: 16.44;
+  }
+
+  .heading {
+    gap: min(2vw, 15px);
+    padding-left: 1px;
+    font-size: min(8.5vw, 4.0625rem);
+    line-height: calc(80 / 65);
+  }
+
+  .heading > span:first-child {
+    min-width: calc(336em / 65);
+  }
+
+  .emphasis {
+    min-width: calc(186em / 76);
+    font-size: min(9.9vw, 4.75rem);
+    line-height: calc(91 / 76);
+  }
+}
+
+@media (max-height: 49rem) {
+  .home {
+    --panel-gap: clamp(16px, 4vh, 30px);
+    --action-gap: clamp(16px, 3.1vh, 24px);
+    --landscape-space: 16;
+  }
+}
+
+@media (max-height: 38rem) {
+  .home {
+    --frames-width: 56px;
+    --title-gap: 4px;
+    --panel-gap: 16px;
+    --action-gap: 16px;
+    --landscape-space: 14;
+  }
+
+  .heading {
+    font-size: min(9.6vw, 2.5rem);
+  }
+
+  .emphasis {
+    font-size: min(11.73vw, 3rem);
+  }
+}
+
+/* Keep the wide image's bright edges below the controls on shallow screens. */
+@media (min-aspect-ratio: 19/10) {
+  .horizon {
+    mask-image: linear-gradient(transparent 56%, black 80%);
+  }
+}

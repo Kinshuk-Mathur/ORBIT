@@ -1,0 +1,25 @@
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  width: min(100%, 18.6875rem);
+  margin: var(--action-gap) auto 0;
+  color: var(--quick-action-text);
+  white-space: nowrap;
+}
+
+.actions > span {
+  color: var(--accent-red);
+}
+
+@media (min-width: 40rem) {
+  .actions {
+    width: min(100%, 31.6875rem);
+    min-height: 22px;
+  }
+
+  .actions > span {
+    font-size: 1rem;
+  }
+}

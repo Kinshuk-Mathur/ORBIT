@@ -1,0 +1,112 @@
+.composer {
+  --composer-height: 158px;
+  --composer-radius: 16px;
+  --inset-left: 17px;
+  --divider-gap: 15px;
+  --prompt-size: 0.9375rem;
+  --prompt-line: 1.375rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: var(--composer-height);
+  padding: 21px 17px 16px calc(var(--inset-left) - 1px);
+  background: linear-gradient(var(--panel-top), var(--panel-bottom));
+  border: 1px solid var(--panel-border);
+  border-radius: var(--composer-radius);
+}
+
+.composer textarea {
+  width: 100%;
+  padding: 0;
+  resize: none;
+  appearance: none;
+  background: transparent;
+  font-size: var(--prompt-size);
+  line-height: var(--prompt-line);
+  letter-spacing: -0.01em;
+}
+
+.composer textarea::placeholder {
+  color: var(--placeholder);
+  opacity: 1;
+}
+
+.toolbar {
+  flex-wrap: wrap;
+  row-gap: 8px;
+  white-space: nowrap;
+}
+
+.toolbar > button:first-child {
+  min-width: 84px;
+}
+
+.toolbar > button:first-child svg {
+  width: 10px;
+}
+
+.divider {
+  width: 1px;
+  height: 15px;
+  background: #414141;
+  margin-inline: var(--divider-gap);
+}
+
+.reference {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--secondary-text);
+}
+
+.submit {
+  display: grid;
+  flex: none;
+  place-items: center;
+  margin-left: auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--primary-red);
+}
+
+@media (min-width: 40rem) {
+  .composer {
+    --composer-height: 156px;
+    --composer-radius: 19px;
+    --inset-left: 24px;
+    --divider-gap: 22px;
+    --prompt-size: 1.125rem;
+    --prompt-line: 1.625rem;
+  }
+
+  .toolbar > button:first-child {
+    min-width: 96px;
+  }
+
+  .toolbar > button:first-child svg {
+    width: 12px;
+  }
+}
+
+@media (max-width: 19rem) {
+  .toolbar {
+    font-size: 0.75rem;
+  }
+
+  .toolbar > button:first-child {
+    min-width: auto;
+  }
+
+  .toolbar button {
+    gap: 5px;
+  }
+}
+
+@media (max-width: 23.375rem) {
+  .composer {
+    --divider-gap: clamp(5px, 10vw - 22px, 15px);
+    --inset-left: 14px;
+    padding-right: 13px;
+  }
+}
