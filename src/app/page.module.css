@@ -27,21 +27,11 @@
   letter-spacing: -0.01em;
 }
 
-.horizon {
+.background {
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: url("../assets/red-horizon-1440.webp") no-repeat 90% bottom;
-  /* The mobile design crops 90% across a 990px-wide image at 844px tall. */
-  background-size: max(100%, 117.3vh) auto;
-  background-size: max(100%, 117.3dvh) auto;
-}
-
-@media (min-resolution: 1.5dppx), (width > 1440px), (height > 1227px) {
-  .horizon {
-    background-image: url("../assets/red-horizon-2880.webp");
-  }
 }
 
 .workspace {
@@ -137,12 +127,5 @@
 
   .emphasis {
     font-size: min(11.73vw, 3rem);
-  }
-}
-
-/* Keep the wide image's bright edges below the controls on shallow screens. */
-@media (min-aspect-ratio: 19/10) {
-  .horizon {
-    mask-image: linear-gradient(transparent 56%, black 80%);
   }
 }

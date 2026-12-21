@@ -1,5 +1,6 @@
 import Image from "next/image";
 import frames from "@/assets/three-frames.png";
+import { Grainient } from "@/components/home/grainient/Grainient";
 import { HomeHeader } from "@/components/home/HomeHeader";
 import { PromptComposer } from "@/components/home/PromptComposer";
 import { QuickActions } from "@/components/home/QuickActions";
@@ -8,7 +9,7 @@ import styles from "./page.module.css";
 export default function HomePage() {
   return (
     <div className={styles.home}>
-      <div aria-hidden="true" className={styles.horizon} />
+      <Grainient className={styles.background} />
       <HomeHeader />
       <main className={styles.workspace}>
         <Image
