@@ -8,6 +8,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 20px;
   min-height: var(--composer-height);
   padding: 21px 17px 16px calc(var(--inset-left) - 1px);
   background: linear-gradient(var(--panel-top), var(--panel-bottom));
@@ -15,21 +16,42 @@
   border-radius: var(--composer-radius);
 }
 
-.composer textarea {
+.promptField {
+  display: grid;
+  min-width: 0;
+}
+
+/* A hidden copy of the text sizes the grid as lines are added or removed. */
+.promptField::after,
+.promptField textarea {
+  grid-area: 1 / 1;
+  min-width: 0;
+  min-height: calc(2 * var(--prompt-line));
+  font-family: var(--font-dm-sans), sans-serif;
+  font-weight: 300;
+  font-size: var(--prompt-size);
+  line-height: var(--prompt-line);
+  letter-spacing: -0.01em;
+}
+
+.promptField::after {
+  content: attr(data-value) " ";
+  visibility: hidden;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.promptField textarea {
   width: 100%;
   padding: 0;
   resize: none;
+  overflow: hidden;
   appearance: none;
   background: transparent;
   border: 0;
   outline: none;
   color: var(--foreground);
   caret-color: var(--foreground);
-  font-family: var(--font-dm-sans), sans-serif;
-  font-weight: 300;
-  font-size: var(--prompt-size);
-  line-height: var(--prompt-line);
-  letter-spacing: -0.01em;
 }
 
 .composer:focus-within {
