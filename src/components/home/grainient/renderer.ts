@@ -82,18 +82,22 @@ export function createRenderer(canvas: HTMLCanvasElement, reducedMotion: boolean
   let fieldWidth = 0;
   let fieldHeight = 0;
   let elapsed = 0;
+  let introElapsed = 0;
 
   const resize = () => {
     const width = Math.max(1, canvas.clientWidth);
     const height = Math.max(1, canvas.clientHeight);
     const ratio = Math.min(window.devicePixelRatio, 2, Math.sqrt(PIXEL_BUDGET / (width * height)));
     aspect = width / height;
-    canvas.width = Math.max(1, Math.round(width * ratio));
-    canvas.height = Math.max(1, Math.round(height * ratio));
+    const pixelWidth = Math.max(1, Math.round(width * ratio));
+    const pixelHeight = Math.max(1, Math.round(height * ratio));
+    if (canvas.width !== pixelWidth) canvas.width = pixelWidth;
+    if (canvas.height !== pixelHeight) canvas.height = pixelHeight;
 
     // The field is smooth, so only the grain pass needs full resolution.
     fieldWidth = Math.max(1, Math.round(canvas.width / 2));
     fieldHeight = Math.max(1, Math.round(canvas.height / 2));
+    gl.bindTexture(gl.TEXTURE_2D, texture);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, fieldWidth, fieldHeight, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
     gl.bindFramebuffer(gl.FRAMEBUFFER, buffer);
     if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) return false;
@@ -105,9 +109,11 @@ export function createRenderer(canvas: HTMLCanvasElement, reducedMotion: boolean
     return true;
   };
 
-  const draw = (dt: number) => {
+  const draw = (dt: number, introDelta = dt) => {
     elapsed += dt;
-    const reveal = reducedMotion ? 1 : Math.min(1, elapsed / 1.6);
+    introElapsed += introDelta;
+    // Start with a hint of color, then let it spread across the background.
+    const reveal = reducedMotion ? 1 : 0.3 + 0.7 * Math.min(1, introElapsed / 1.1);
     gl.bindFramebuffer(gl.FRAMEBUFFER, buffer);
     gl.viewport(0, 0, fieldWidth, fieldHeight);
     gl.useProgram(field.program);

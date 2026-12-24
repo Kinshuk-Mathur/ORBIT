@@ -9,6 +9,8 @@ export function Grainient({ className }: { className: string }) {
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
+    const background = canvas.parentElement;
+    if (!background) return;
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let renderer: ReturnType<typeof createRenderer> = null;
@@ -25,13 +27,18 @@ export function Grainient({ className }: { className: string }) {
       renderer?.dispose();
       renderer = null;
       canvas.style.visibility = "hidden";
+      canvas.style.opacity = "0";
+    };
+
+    const showFallback = () => {
+      background.style.backgroundImage = `linear-gradient(${dusk.angle}deg, ${dusk.colors.join(", ")})`;
     };
 
     const animate = (now: number) => {
       if (!renderer || document.hidden || motion.matches) return;
       const elapsed = lastTime ? (now - lastTime) / 1000 : 1 / 60;
       if (elapsed >= 1 / 60 - 0.001) {
-        renderer.draw(Math.min(elapsed, 0.05));
+        renderer.draw(Math.min(elapsed, 0.05), elapsed);
         lastTime = now;
       }
       frame = requestAnimationFrame(animate);
@@ -41,10 +48,12 @@ export function Grainient({ className }: { className: string }) {
       if (!renderer) return;
       if (!renderer.resize()) {
         dispose();
+        showFallback();
         return;
       }
       renderer.draw(0);
       canvas.style.visibility = "visible";
+      canvas.style.opacity = "1";
     };
 
     const resume = () => {
@@ -57,6 +66,11 @@ export function Grainient({ className }: { className: string }) {
     const start = () => {
       dispose();
       renderer = createRenderer(canvas, motion.matches);
+      if (!renderer) {
+        showFallback();
+        return;
+      }
+      background.style.backgroundImage = "none";
       resize();
       resume();
     };
@@ -64,6 +78,7 @@ export function Grainient({ className }: { className: string }) {
     const onLoss = (event: Event) => {
       event.preventDefault();
       dispose();
+      showFallback();
     };
 
     const observer = new ResizeObserver(resize);
@@ -88,9 +103,15 @@ export function Grainient({ className }: { className: string }) {
     <div
       className={className}
       aria-hidden="true"
-      style={{ backgroundImage: `linear-gradient(${dusk.angle}deg, ${dusk.colors.join(", ")})` }}
+      style={{ backgroundColor: dusk.colors[0] }}
     >
-      <canvas ref={ref} className="invisible h-full w-full" />
+      <canvas ref={ref} className="invisible h-full w-full opacity-0" />
+      <noscript>
+        <div
+          className="absolute inset-0"
+          style={{ backgroundImage: `linear-gradient(${dusk.angle}deg, ${dusk.colors.join(", ")})` }}
+        />
+      </noscript>
     </div>
   );
 }

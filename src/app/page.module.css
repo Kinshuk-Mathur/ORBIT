@@ -34,6 +34,16 @@
   pointer-events: none;
 }
 
+.background canvas {
+  transition: opacity 350ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .background canvas {
+    transition: none;
+  }
+}
+
 .workspace {
   justify-self: center;
   width: min(var(--composer-width), 100% - 2 * var(--gutter));
