@@ -18,7 +18,11 @@
 
 .promptField {
   display: grid;
+  grid-template-rows: minmax(0, 1fr);
   min-width: 0;
+  max-height: max(calc(2 * var(--prompt-line)), min(calc(8 * var(--prompt-line)), 30vh));
+  max-height: max(calc(2 * var(--prompt-line)), min(calc(8 * var(--prompt-line)), 30dvh));
+  overflow: hidden;
 }
 
 /* A hidden copy of the text sizes the grid as lines are added or removed. */
@@ -45,13 +49,25 @@
   width: 100%;
   padding: 0;
   resize: none;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(247 244 238 / 35%) transparent;
   appearance: none;
   background: transparent;
   border: 0;
   outline: none;
   color: var(--foreground);
   caret-color: var(--foreground);
+}
+
+.promptField textarea::-webkit-scrollbar {
+  width: 6px;
+}
+
+.promptField textarea::-webkit-scrollbar-thumb {
+  background: rgb(247 244 238 / 35%);
+  border-radius: 999px;
 }
 
 .composer:focus-within {
